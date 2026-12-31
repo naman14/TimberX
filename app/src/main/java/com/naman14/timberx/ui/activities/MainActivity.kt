@@ -124,10 +124,12 @@ class MainActivity : PermissionsActivity(), DeleteSongDialog.OnSongDeleted {
         viewModel.rootMediaId.observe(this) {
             replaceFragment(fragment = MainFragment())
             Handler().postDelayed({
-                replaceFragment(
-                        R.id.bottomControlsContainer,
-                        BottomControlsFragment()
-                )
+                if (!isFinishing && !isDestroyed && !supportFragmentManager.isStateSaved) {
+                    replaceFragment(
+                            R.id.bottomControlsContainer,
+                            BottomControlsFragment()
+                    )
+                }
             }, 150)
 
             //handle playback intents, (search intent or ACTION_VIEW intent)
